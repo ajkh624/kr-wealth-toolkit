@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KR Wealth Toolkit — 한국 직장인·투자자 실전 재무·세무·경공매 계산기 허브</title>
+  <meta name="description" content="2026년 최신 법령 기준 직장인 부업·N잡 종합소득세 및 건강보험료 2,000만 원 절벽 계산기, 경공매 입찰 안전마진·취득세 비례세율 계산기, DART 재무제표 기반 30항목 객관 건전성 스코어카드 무료 웹툴." />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- AEO JSON-LD: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "KR Wealth Toolkit — 한국 직장인·투자자 실전 재무·세무·경공매 계산기 허브",
+        "url": "https://ajkh624.github.io/kr-wealth-toolkit/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["ko", "en"],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "description": "2026년 한국 세법·지방세법·국민건강보험법 기준 부업 세후 순수익 및 건보료 2,000만원 절벽 계산기, 경공매 안전마진·취득세 계산기, DART 30항목 재무 건전성 객관 스코어카드."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "직장인 부업 소득이 연 2,000만 원을 넘으면 건강보험료가 얼마나 추가되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026년 기준 직장가입자의 보수외소득(필요경비 차감 후 사업·기타소득 및 1,000만 원 초과 금융소득)이 연 2,000만 원을 초과하면, 초과분에 대해 건강보험료율 7.19%(본인 전액 부담)와 장기요양보험료(건강보험료의 12.95%, 소득 대비 약 0.931%)가 합산된 소득월액보험료가 매월 별도 고지됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "직장인이 부업을 하면 회사에 통보되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "직원 없는 1인 개인사업자나 프리랜서(3.3%·애드센스 등)는 보수외소득 2,000만 원 초과 건보료가 개인 주소지로 별도 고지되어 회사로 통보되지 않습니다. 단, 직원을 고용한 사업자나 이중 직장가입 상태에서 2026.7 기준 국민연금 기준소득월액 상한(월 659만 원, 연 7,908만 원)을 초과하면 양 사업장에 국민연금 안분 조정 통지서가 발송됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "6억~9억 원 구간 1주택 경매 낙찰 시 취득세는 어떻게 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "지방세법 제11조에 따라 6억 원 초과 9억 원 이하 1주택 취득세율은 '(취득가액(억원) × 2/3 - 3)%'의 비례 공식으로 산출됩니다(소수점 둘째 자리 반올림). 예를 들어 7.5억 원 낙찰 시 취득세 2.00% + 지방교육세 0.20% = 총 2.20%(1,650만 원, 85㎡ 이하 농어촌특별세 비과세)가 적용됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "상장사 30항목 재무 건전성 스코어카드에서 업종특성 NA 보정은 어떻게 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "금융업 등 일부 제조업 지표(재고자산회전율 등)를 적용하기 어려운 업종은 해당 항목을 '업종특성 NA'로 제외하고, 'round(우량충족 / (13 - NA수) × 13, 1)' 공식으로 13점 만점 정규화 점수를 객관적으로 산출합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* === Phase A theme vars — automation-rate-calculator 기준 === */
+    :root {
+      --bg-grad-start: #0f172a;
+      --bg-grad-end: #1e293b;
+      --text: #e2e8f0;
+      --text-strong: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --surface: rgba(30, 41, 59, 0.7);
+      --surface-2: rgba(15, 23, 42, 0.6);
+      --surface-3: rgba(15, 23, 42, 0.5);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --accent-light: #a5b4fc;
+      --success: #22c55e;
+      --warning: #eab308;
+      --info: #3b82f6;
+      --danger: #ef4444;
+      --scrollbar-thumb: rgba(148, 163, 184, 0.3);
+    }
+
+    body.light {
+      --bg-grad-start: #f8fafc;
+      --bg-grad-end: #e2e8f0;
+      --text: #0f172a;
+      --text-strong: #020617;
+      --text-soft: #1e293b;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --accent-light: #4f46e5;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --info: #2563eb;
+      --danger: #dc2626;
+      --scrollbar-thumb: rgba(71, 85, 105, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-start), var(--bg-grad-end));
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    /* === Fixed Toolbar === */
+    .toolbar {
+      position: fixed; top: 14px; right: 14px;
+      display: flex; gap: 8px; z-index: 50;
+    }
+    .toolbar button, .toolbar select {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px;
+      font-family: inherit; cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .toolbar button:hover, .toolbar select:hover { border-color: var(--accent); }
+
+    /* === Header === */
+    header.page-head {
+      padding: 28px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    h1.brand {
+      font-size: 27px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+    .updated  { color: var(--text-dim); font-size: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* === Tabs === */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .tab-btn small { font-size: 11.5px; font-weight: 400; color: var(--text-muted); }
+    .tab-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(168,85,247,0.18));
+      border-color: var(--accent);
+      color: var(--text-strong);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.18);
+    }
+    body.light .tab-btn.active {
+      background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(168,85,247,0.10));
+      color: var(--text-strong);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* === Grid Layout === */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(310px, 400px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* === Card === */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card-title {
+      font-size: 16px; font-weight: 700; color: var(--text-strong);
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .price {
+      font-size: 22px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .price-unit {
+      font-size: 11.5px; color: var(--text-muted);
+      font-weight: 500;
+      -webkit-text-fill-color: var(--text-muted);
+      display: block; margin-top: 3px;
+    }
+    .kpi-val {
+      font-size: 20px; font-weight: 800; color: var(--text-strong); margin-top: 4px; line-height: 1.25;
+    }
+    .kpi-val.good { color: var(--success); }
+    .kpi-val.warn { color: var(--warning); }
+    .kpi-val.bad  { color: var(--danger); }
+
+    /* === Form Controls === */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12.5px; font-weight: 600; color: var(--text-soft);
+      margin-bottom: 5px;
+    }
+    .field label span.hint { font-size: 11px; color: var(--text-dim); font-weight: 400; }
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input[type="number"]:focus,
+    .field select:focus { border-color: var(--accent); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .check-inline {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--text-soft); cursor: pointer;
+      margin: 6px 0 10px;
+    }
+
+    /* === Presets & Buttons === */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .btn {
+      background: rgba(99,102,241,0.14);
+      color: var(--accent-light);
+      border: 1px solid rgba(99,102,241,0.32);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px; font-weight: 600;
+      font-family: inherit; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: rgba(99,102,241,0.26); }
+    body.light .btn { background: rgba(99,102,241,0.1); color: var(--accent-light); }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text-soft);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--text-strong); }
+
+    /* === Rows & Tags === */
+    .row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 7px 0; font-size: 13.5px; gap: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .row:last-child { border-bottom: 0; }
+    .row .label { color: var(--text-muted); }
+    .row .value { color: var(--text-strong); font-weight: 600; text-align: right; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: 700;
+    }
+    .badge.very-low, .badge.low { background: rgba(34,197,94,0.16); color: var(--success); border: 1px solid rgba(34,197,94,0.35); }
+    .badge.medium { background: rgba(234,179,8,0.16); color: var(--warning); border: 1px solid rgba(234,179,8,0.35); }
+    .badge.high { background: rgba(239,68,68,0.16); color: var(--danger); border: 1px solid rgba(239,68,68,0.35); }
+    .badge.info { background: rgba(99,102,241,0.15); color: var(--accent-light); border: 1px solid rgba(99,102,241,0.3); }
+
+    .callout {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+    .callout.warn { border-left-color: var(--warning); }
+    .callout.danger { border-left-color: var(--danger); }
+    .callout.success { border-left-color: var(--success); }
+
+    /* === Chart Box === */
+    .chart-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+    .chart-box.radar { height: 320px; }
+
+    /* === Tab 3 Checklist === */
+    .score-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .check-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 10px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .check-item:last-child { border-bottom: 0; }
+    .check-item .ci-name { color: var(--text); font-weight: 500; }
+    .check-item .ci-cat { font-size: 11px; color: var(--text-dim); display: block; }
+    .seg-group {
+      display: inline-flex; border: 1px solid var(--border-strong);
+      border-radius: 8px; overflow: hidden; flex-shrink: 0;
+    }
+    .seg-btn {
+      background: var(--surface-2); color: var(--text-muted);
+      border: 0; padding: 5px 8px; font-size: 11.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border-strong); }
+    .seg-btn.active-pass { background: rgba(34,197,94,0.22); color: var(--success); }
+    .seg-btn.active-fail { background: rgba(239,68,68,0.22); color: var(--danger); }
+    .seg-btn.active-na   { background: rgba(148,163,184,0.25); color: var(--text-strong); }
+
+    /* === FAQ Accordion === */
+    .faq-card details {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .faq-card details:last-child { border-bottom: 0; }
+    .faq-card summary {
+      cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--text-strong);
+    }
+    .faq-card p {
+      margin-top: 6px; font-size: 13px; color: var(--text-muted);
+    }
+
+    /* === Disclaimer & Footer === */
+    .disclaimer {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+    footer {
+      margin-top: 32px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim); font-size: 11.5px; text-align: center;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff;
+      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 880px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .score-columns { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .wrap { padding-top: 42px; }
+      h1.brand { font-size: 21px; }
+      .price { font-size: 19px; }
+      .kpi-val { font-size: 18px; }
+      .card { padding: 14px; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Top-Right Toolbar -->
+  <div class="toolbar">
+    <button id="shareBtn" onclick="copyShareLink()" title="Copy tab URL">🔗</button>
+    <button id="themeBtn" onclick="toggleTheme()" title="Toggle dark/light">🌙</button>
+    <select id="langSel" onchange="setLang(this.value)" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="brand" data-i18n="title">KR Wealth Toolkit · 실전 재무·세무·경공매 계산기</h1>
+      <p class="subtitle" data-i18n="subtitle">2026년 최신 한국 세법·건보료·지방세법 및 DART 객관 지표 기반 무료 공개 계산기 허브 (무빌드 · 오프라인 작동)</p>
+      <div class="updated">
+        <span data-i18n="updated">기준 법령: 2026년 종합소득세 · 건보료율 7.19% · 국민연금 상한 월 659만원(2026.7) · 지방세법 §11</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1')" role="tab">
+        <span data-i18n="tab1_title">1. 부업·N잡 세후 & 건보료 절벽</span>
+        <small data-i18n="tab1_sub">종소세 합산 · 보수외 2,000만 초과 · 회사통보 진단</small>
+      </button>
+      <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')" role="tab">
+        <span data-i18n="tab2_title">2. 경공매 입찰 안전마진 & 취득세</span>
+        <small data-i18n="tab2_sub">6~9억 비례세율 · 총취득원가 · 전세 실투자금</small>
+      </button>
+      <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')" role="tab">
+        <span data-i18n="tab3_title">3. 상장사 30항목 재무 객관 스코어카드</span>
+        <small data-i18n="tab3_sub">DART 위험 17 · 우량 13 · 업종특성 NA 정규화</small>
+      </button>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: 부업·N잡 세후 순수익 & 건보료 2,000만 원 절벽    -->
+    <!-- ===================================================== -->
+    <section id="tab1" class="tab-panel active">
+      <div class="preset-row">
+        <button class="btn" onclick="applyT1Preset('cliff')" data-i18n="t1_p1">⚡ 절벽 검증 (연봉 9천 + 부업순익 2.5천)</button>
+        <button class="btn" onclick="applyT1Preset('adsense')" data-i18n="t1_p2">🌐 애드센스 외화 (연봉 7천 + 총수입 3천/경비 30%)</button>
+        <button class="btn" onclick="applyT1Preset('empRisk')" data-i18n="t1_p3">🏢 직원고용 통보 리스크 (연봉 9천 + 직원고용)</button>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left Inputs -->
+        <div class="card">
+          <div class="card-title" data-i18n="t1_in_title">입력 조건 (만원 단위)</div>
+
+          <div class="field-row">
+            <div class="field">
+              <label><span data-i18n="t1_salary">본업 세전 연봉</span><span class="hint">만원</span></label>
+              <input type="number" id="t1_salary" value="9000" min="0" step="100" oninput="renderTab1()" />
+            </div>
+            <div class="field">
+              <label><span data-i18n="t1_nontax">연간 비과세 식대 등</span><span class="hint">만원</span></label>
+              <input type="number" id="t1_nontax" value="240" min="0" step="10" oninput="renderTab1()" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label><span data-i18n="t1_dep">부양가족 수 (본인포함)</span><span class="hint">명</span></label>
+              <input type="number" id="t1_dep" value="1" min="1" max="10" step="1" oninput="renderTab1()" />
+            </div>
+            <div class="field">
+              <label><span data-i18n="t1_otherded">기타 소득공제(카드 등)</span><span class="hint">만원</span></label>
+              <input type="number" id="t1_otherded" value="0" min="0" step="50" oninput="renderTab1()" />
+            </div>
+          </div>
+
+          <label class="check-inline">
+            <input type="checkbox" id="t1_manualMode" onchange="toggleT1Manual(); renderTab1()" />
+            <span data-i18n="t1_manual_lbl">본업 과세표준 직접 입력 (원천징수영수증 기준)</span>
+          </label>
+          <div class="field" id="t1_manualBox" style="display:none;">
+            <label><span data-i18n="t1_manual_base">본업 과세표준 직접 입력</span><span class="hint">만원</span></label>
+            <input type="number" id="t1_manualBase" value="6400" min="0" step="100" oninput="renderTab1()" />
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;" />
+
+          <div class="field-row">
+            <div class="field">
+              <label><span data-i18n="t1_siderev">부업 연간 총수입</span><span class="hint">만원</span></label>
+              <input type="number" id="t1_sideRev" value="2500" min="0" step="100" oninput="renderTab1()" />
+            </div>
+            <div class="field">
+              <label><span data-i18n="t1_exprate">부업 경비율 (단순/실제)</span><span class="hint">%</span></label>
+              <input type="number" id="t1_expRate" value="0" min="0" max="95" step="1" oninput="renderTab1()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span data-i18n="t1_wh">원천징수 유형</span></label>
+            <select id="t1_whType" onchange="renderTab1()">
+              <option value="biz33">3.3% 사업소득 (프리랜서·플랫폼)</option>
+              <option value="other88">기타소득 (소득금액의 22% 원천징수 / 60% 경비 시 8.8%)</option>
+              <option value="foreign0">애드센스·외화 무원천징수 (0%)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label><span data-i18n="t1_fin">연간 이자·배당 금융소득</span><span class="hint">만원</span></label>
+              <input type="number" id="t1_fin" value="0" min="0" step="100" oninput="renderTab1()" />
+            </div>
+            <div class="field">
+              <label><span data-i18n="t1_bizreg">개인사업자 등록 여부</span></label>
+              <select id="t1_bizReg" onchange="renderTab1()">
+                <option value="none">미등록 (프리랜서/3.3%/애드센스)</option>
+                <option value="sole_no_emp">1인 개인사업자 (직원 없음)</option>
+                <option value="sole_with_emp">개인사업자 (직원 고용 / 이중직장)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Results -->
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t1_k1">5월 종소세 추가납부(환급)</div>
+              <div class="price" id="t1_mayPayable">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t1_k2">추가 건강보험료 (연간)</div>
+              <div class="kpi-val" id="t1_extraNhi">-</div>
+              <span class="price-unit" id="t1_extraNhiSub">-</span>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t1_k3">세후·건보료 차감 순수익</div>
+              <div class="kpi-val good" id="t1_netProfit">-</div>
+              <span class="price-unit" id="t1_effRateSub">-</span>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t1_k4">회사 통보 리스크</div>
+              <div style="margin-top:8px;" id="t1_riskBadge">-</div>
+              <span class="price-unit" id="t1_npsCapSub">-</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="t1_chart_title">보수외소득 2,000만 원 절벽 구간별 세후 순수익 vs 총 공제액</div>
+            <div class="chart-box">
+              <canvas id="t1Chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="t1_detail_title">항목별 정밀 산출 내역</div>
+            <div id="t1_breakdown"></div>
+            <div id="t1_riskCallout" class="callout"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: 경공매·급매 입찰 안전마진 & 취득세·명도비 수익률 -->
+    <!-- ===================================================== -->
+    <section id="tab2" class="tab-panel">
+      <div class="preset-row">
+        <button class="btn" onclick="applyT2Preset('case75')" data-i18n="t2_p1">🏠 7.5억 1주택 85㎡↓ (6~9억 비례세율 검증)</button>
+        <button class="btn" onclick="applyT2Preset('case52')" data-i18n="t2_p2">🏡 5.2억 1주택 85㎡↓ (1.1% 기본구간)</button>
+        <button class="btn" onclick="applyT2Preset('case120')" data-i18n="t2_p3">🏭 12억 상가·공장 (4.6% 비주택)</button>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left Inputs -->
+        <div class="card">
+          <div class="card-title" data-i18n="t2_in_title">매물·입찰 조건 (만원 단위)</div>
+
+          <div class="field-row">
+            <div class="field">
+              <label><span data-i18n="t2_mkt">비교 실거래 시세 (x)</span><span class="hint">만원</span></label>
+              <input type="number" id="t2_market" value="85000" min="0" step="500" oninput="renderTab2()" />
+            </div>
+            <div class="field">
+              <label><span data-i18n="t2_jeonse">예상 전세 세팅가 (y)</span><span class="hint">만원</span></label>
+              <input type="number" id="t2_jeonse" value="60000" min="0" step="500" oninput="renderTab2()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span data-i18n="t2_bid">목표 입찰가</span><span class="hint">만원</span></label>
+            <input type="number" id="t2_bid" value="75000" min="0" step="500" oninput="renderTab2()" />
+          </div>
+
+          <div class="field">
+            <label><span data-i18n="t2_type">물건 유형 (취득세율 구간)</span></label>
+            <select id="t2_propType" onchange="renderTab2()">
+              <option value="house_1_u85">주택 85㎡ 이하 (1~2주택 · 1.1% ~ 3.3%)</option>
+              <option value="house_1_o85">주택 85㎡ 초과 (1~2주택 · 농특세 +0.2%)</option>
+              <option value="house_m8_u85">다주택 중과 8% (85㎡ 이하 · 8.4%)</option>
+              <option value="house_m12_u85">다주택·법인 중과 12% (85㎡ 이하 · 12.4%)</option>
+              <option value="non_house_46">오피스텔·상가·공장·토지 (4.6%)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label><span data-i18n="t2_rights">인수 권리 금액</span><span class="hint">만원</span></label>
+              <input type="number" id="t2_rights" value="0" min="0" step="100" oninput="renderTab2()" />
+            </div>
+            <div class="field">
+              <label><span data-i18n="t2_misc">명도·수리·법무비</span><span class="hint">만원</span></label>
+              <input type="number" id="t2_misc" value="1500" min="0" step="100" oninput="renderTab2()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span data-i18n="t2_cgt">매각 시 예상 양도세율 (지방세 포함)</span><span class="hint">%</span></label>
+            <input type="number" id="t2_cgtRate" value="26.4" min="0" max="82.5" step="0.1" oninput="renderTab2()" />
+          </div>
+          <div class="preset-row" style="margin-bottom:0;">
+            <button class="btn btn-secondary" onclick="setCgt(0)">0% 비과세</button>
+            <button class="btn btn-secondary" onclick="setCgt(26.4)">26.4% 일반</button>
+            <button class="btn btn-secondary" onclick="setCgt(49.5)">49.5% 1~2년</button>
+            <button class="btn btn-secondary" onclick="setCgt(77)">77% 1년↓</button>
+          </div>
+        </div>
+
+        <!-- Right Results -->
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t2_k1">총 취득세 등 (세율)</div>
+              <div class="price" id="t2_totalTax">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t2_k2">총 취득원가</div>
+              <div class="kpi-val" id="t2_totalCost">-</div>
+              <span class="price-unit" id="t2_costRatioSub">-</span>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t2_k3">시세 대비 안전마진</div>
+              <div class="kpi-val good" id="t2_margin">-</div>
+              <span class="price-unit" id="t2_marginPctSub">-</span>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="t2_k4">전세 세팅 시 실투자금</div>
+              <div class="kpi-val" id="t2_netEquity">-</div>
+              <span class="price-unit" id="t2_afterTaxSub">-</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="t2_chart_title">입찰가 변동(-10% ~ +10%)별 안전마진 & 세후 순수익 시뮬레이션</div>
+            <div class="chart-box">
+              <canvas id="t2Chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="t2_detail_title">취득세 세부 항목 & 수익성 분해</div>
+            <div id="t2_breakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: 상장사 30항목 재무 건전성 객관 스코어카드        -->
+    <!-- ===================================================== -->
+    <section id="tab3" class="tab-panel">
+      <div class="preset-row">
+        <button class="btn" onclick="applyT3Preset('finance')" data-i18n="t3_p1">🏦 금융업 NA 보정 예시 (NA 5개 · 정규화 9.8/13)</button>
+        <button class="btn" onclick="applyT3Preset('mfg')" data-i18n="t3_p2">🏭 제조업 표준 예시 (NA 0개)</button>
+        <button class="btn btn-secondary" onclick="applyT3Preset('reset')" data-i18n="t3_p3">↺ 전체 초기화</button>
+        <button class="btn" onclick="copyT3Report('text')" data-i18n="t3_copy_txt">📋 텍스트 리포트 복사</button>
+        <button class="btn" onclick="copyT3Report('json')" data-i18n="t3_copy_json">{ } JSON 복사</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="t3_k1">우량 정규화 점수 (13점 만점)</div>
+          <div class="price" id="t3_normScore">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="t3_k2">우량 충족 / 유효항목</div>
+          <div class="kpi-val good" id="t3_qCount">-</div>
+          <span class="price-unit" id="t3_qNaSub">-</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="t3_k3">위험 감지 / 유효항목</div>
+          <div class="kpi-val" id="t3_rCount">-</div>
+          <span class="price-unit" id="t3_rNaSub">-</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="t3_k4">위험 방어율 (정상 비율)</div>
+          <div class="kpi-val" id="t3_rClean">-</div>
+          <span class="price-unit" data-i18n="t3_formula">정규화 = round(우량충족/(13-NA)×13, 1)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="t3_chart_title">DART 5대 축 재무 건전성 밸런스 레이더 (객관 충족률 %)</div>
+        <div class="chart-box radar">
+          <canvas id="t3Chart"></canvas>
+        </div>
+      </div>
+
+      <div class="score-columns">
+        <div class="card">
+          <div class="card-title" data-i18n="t3_risk_title">위험 점검 17항목 (정상 / 위험 / 업종 NA)</div>
+          <div id="t3_riskList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title" data-i18n="t3_qual_title">우량 충족 13항목 (충족 / 미충족 / 업종 NA)</div>
+          <div id="t3_qualList"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer" data-i18n="t3_disclaimer">
+        ⚖️ <strong>비자문·합법 정보 도구 면책 고지</strong>: 본 스코어카드는 금융감독원 전자공시(DART) 등 공개 재무제표의 객관적 항목 충족 여부를 사용자가 직접 입력·집계하는 무료 계산기입니다. 특정 종목에 대한 투자 자문·유사투자자문·법률 자문이 아니며, 모든 의사결정과 책임은 사용자 본인에게 있습니다.
+      </div>
+    </section>
+
+    <!-- FAQ Section (Matches FAQPage JSON-LD) -->
+    <section class="card faq-card" style="margin-top:20px;">
+      <div class="card-title" data-i18n="faq_title">자주 묻는 질문 (2026년 최신 기준)</div>
+      <details open>
+        <summary data-i18n="faq1_q">Q1. 보수외소득 2,000만 원 초과 건강보험료는 어떻게 산정되나요?</summary>
+        <p data-i18n="faq1_a">2026년 건강보험료율 7.19%(본인 전액 부담)와 장기요양보험료(건강보험료의 12.95%, 소득 대비 약 0.931%)가 2,000만 원 초과분에 적용됩니다. 이자·배당 금융소득은 연 1,000만 원 초과 시 전액 보수외소득에 합산됩니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq2_q">Q2. 6억~9억 원 구간 1주택 취득세 비례세율 공식은 무엇인가요?</summary>
+        <p data-i18n="faq2_a">지방세법 제11조 제1항 제8호에 따라 '(취득당시가액(억원) × 2/3 - 3)%'로 계산 후 소수점 둘째 자리에서 반올림합니다. 7.5억 원 낙찰 시 2.00% + 지방교육세 0.20% = 2.20%(1,650만 원, 85㎡ 이하 기준)가 부과됩니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq3_q">Q3. 상장사 30항목 스코어카드의 NA 보정 공식은 왜 필요한가요?</summary>
+        <p data-i18n="faq3_a">금융업(은행·보험·증권)이나 플랫폼 업종은 재고자산회전율·매출총이익률 등 제조업 전용 지표가 존재하지 않습니다. 해당 항목을 '업종특성 NA'로 차감해 round(우량충족 / (13 - NA수) × 13, 1)로 공정하게 비교합니다.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span data-i18n="footer">KR Wealth Toolkit · 100% Free Open Web Utility (No Advisory / No Tracking) · USD @ KRW 1,350/USD</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">복사되었습니다</div>
+
+  <script>
+    // =========================================================
+    // PURE MATH ENGINE (Verified 1:1 with Python to exact 1 KRW)
+    // =========================================================
+    const FX = 1350;
+    const floorEps = (x) => Math.floor(x + 1e-6);
+    const floor10 = (x) => Math.floor((x + 1e-6) / 10) * 10;
+    const roundDigits = (val, digits = 1) => {
+      const m = Math.pow(10, digits);
+      return Math.round((val + 1e-12) * m) / m;
+    };
+
+    function calcEarnedIncomeDeduction(totalSalary) {
+      if (totalSalary <= 5000000) return floorEps(totalSalary * 0.7);
+      if (totalSalary <= 15000000) return 3500000 + floorEps((totalSalary - 5000000) * 0.4);
+      if (totalSalary <= 45000000) return 7500000 + floorEps((totalSalary - 15000000) * 0.15);
+      if (totalSalary <= 100000000) return 12000000 + floorEps((totalSalary - 45000000) * 0.05);
+      return Math.min(20000000, 14750000 + floorEps((totalSalary - 100000000) * 0.02));
+    }
+
+    function calcProgressiveTax(taxBase) {
+      if (taxBase <= 0) return 0;
+      const brackets = [
+        [14000000, 0.06, 0],
+        [50000000, 0.15, 1260000],
+        [88000000, 0.24, 5760000],
+        [150000000, 0.35, 15440000],
+        [300000000, 0.38, 19940000],
+        [500000000, 0.40, 25940000],
+        [1000000000, 0.42, 35940000],
+        [Infinity, 0.45, 65940000],
+      ];
+      for (const [limit, rate, ded] of brackets) {
+        if (taxBase <= limit) return floorEps(taxBase * rate - ded);
+      }
+      return 0;
+    }
+
+    function calcTab1Core(params) {
+      const {
+        salaryWon,
+        nonTaxableWon = 2400000,
+        dependents = 1,
+        otherDeductionWon = 0,
+        manualBaseWon = null,
+        sideRevenueWon = 25000000,
+        expenseRatePct = 0,
+        withholdingType = 'biz33',
+        finIncomeWon = 0,
+        bizReg = 'none',
+      } = params;
+
+      const totalSalary = Math.max(0, salaryWon - nonTaxableWon);
+      const monthlyWage = totalSalary / 12;
+
+      // 2026 4대보험 근로자 부담분 (국민연금 상한 659만, 건강 3.595%, 장기요양 12.95%, 고용 0.9%)
+      const npsBase = totalSalary > 0 ? Math.min(6590000, Math.max(400000, monthlyWage)) : 0;
+      const mNps = floor10(npsBase * 0.045);
+      const mNhi = floor10(monthlyWage * 0.03595);
+      const mLtc = floor10(mNhi * 0.1295);
+      const mEmp = floor10(monthlyWage * 0.009);
+      const annualInsDed = (mNps + mNhi + mLtc + mEmp) * 12;
+
+      const earnedDed = calcEarnedIncomeDeduction(totalSalary);
+      const earnedIncome = Math.max(0, totalSalary - earnedDed);
+      const personalDed = dependents * 1500000;
+
+      const earnedTaxBase = manualBaseWon !== null
+        ? Math.max(0, manualBaseWon)
+        : Math.max(0, earnedIncome - personalDed - annualInsDed - otherDeductionWon);
+
+      const sideNet = floorEps(sideRevenueWon * (1 - expenseRatePct / 100));
+      const finCompExcess = Math.max(0, finIncomeWon - 20000000);
+
+      const combinedBase = earnedTaxBase + sideNet + finCompExcess;
+      const taxEarned = calcProgressiveTax(earnedTaxBase);
+      const taxCombined = calcProgressiveTax(combinedBase);
+      const sideIncomeTax = taxCombined - taxEarned;
+      const sideLocalTax = floor10(sideIncomeTax * 0.1);
+      const sideTotalTax = sideIncomeTax + sideLocalTax;
+
+      let prepaid = 0;
+      if (withholdingType === 'biz33') prepaid = floorEps(sideRevenueWon * 0.033);
+      else if (withholdingType === 'other88') prepaid = floorEps(sideNet * 0.22);
+      if (finCompExcess > 0) prepaid += floorEps(finCompExcess * 0.154);
+
+      const mayPayable = sideTotalTax - prepaid;
+
+      // 2026 보수외소득 2,000만원 초과분 건보 소득월액보험료 (7.19% + 장기요양 12.95%)
+      const finForNhi = finIncomeWon > 10000000 ? finIncomeWon : 0;
+      const nonWageIncome = sideNet + finForNhi;
+      const nhiExcess = Math.max(0, nonWageIncome - 20000000);
+      const mExtraNhi = floor10((nhiExcess / 12) * 0.0719);
+      const mExtraLtc = floor10(mExtraNhi * 0.1295);
+      const annualExtraNhi = (mExtraNhi + mExtraLtc) * 12;
+
+      const totalDeduction = sideTotalTax + annualExtraNhi;
+      const netFromSideNet = sideNet - totalDeduction;
+      const netFromSideRev = sideRevenueWon - totalDeduction;
+      const effectiveRate = sideNet > 0 ? roundDigits((totalDeduction / sideNet) * 100, 2) : 0;
+
+      const overNpsCap = monthlyWage >= 6590000;
+      let riskLevel = 'VERY_LOW';
+      if (bizReg === 'sole_with_emp') riskLevel = overNpsCap ? 'HIGH' : 'MEDIUM';
+      else if (bizReg === 'sole_no_emp') riskLevel = 'LOW';
+
+      return {
+        totalSalary, monthlyWage, annualInsDed, earnedTaxBase, sideNet,
+        finCompExcess, combinedBase, sideIncomeTax, sideLocalTax, sideTotalTax,
+        prepaid, mayPayable, nonWageIncome, nhiExcess, mExtraNhi, mExtraLtc,
+        annualExtraNhi, totalDeduction, netFromSideNet, netFromSideRev,
+        effectiveRate, overNpsCap, riskLevel,
+      };
+    }
+
+    function calcTab2Core(params) {
+      const {
+        marketPriceWon,
+        jeonsePriceWon,
+        bidPriceWon,
+        propType = 'house_1_u85',
+        assumedRightsWon = 0,
+        miscCostsWon = 15000000,
+        capGainRatePct = 26.4,
+      } = params;
+
+      const bidEok = bidPriceWon / 100000000;
+      let acqRate = 1.0, eduRate = 0.1, farmRate = 0.0;
+      if (propType === 'house_1_u85' || propType === 'house_1_o85') {
+        if (bidPriceWon <= 600000000) acqRate = 1.0;
+        else if (bidPriceWon <= 900000000) acqRate = roundDigits(bidEok * 2 / 3 - 3, 2);
+        else acqRate = 3.0;
+        eduRate = roundDigits(acqRate * 0.1, 3);
+        farmRate = propType === 'house_1_u85' ? 0.0 : 0.2;
+      } else if (propType === 'house_m8_u85') {
+        acqRate = 8.0; eduRate = 0.4; farmRate = 0.0;
+      } else if (propType === 'house_m12_u85') {
+        acqRate = 12.0; eduRate = 0.4; farmRate = 0.0;
+      } else {
+        acqRate = 4.0; eduRate = 0.4; farmRate = 0.2;
+      }
+
+      const acqTax = floor10(bidPriceWon * (acqRate / 100));
+      const eduTax = floor10(bidPriceWon * (eduRate / 100));
+      const farmTax = floor10(bidPriceWon * (farmRate / 100));
+      const totalTax = acqTax + eduTax + farmTax;
+
+      const totalCost = bidPriceWon + totalTax + assumedRightsWon + miscCostsWon;
+      const safetyMargin = marketPriceWon - totalCost;
+      const safetyMarginPct = marketPriceWon > 0 ? roundDigits((safetyMargin / marketPriceWon) * 100, 2) : 0;
+      const netEquityJeonse = totalCost - jeonsePriceWon;
+      const taxableGain = Math.max(0, marketPriceWon - totalCost);
+      const capGainTax = floor10(taxableGain * (capGainRatePct / 100));
+      const afterTaxProfit = safetyMargin - capGainTax;
+      const roiPct = totalCost > 0 ? roundDigits((afterTaxProfit / totalCost) * 100, 2) : 0;
+
+      return {
+        acqRate, eduRate, farmRate,
+        totalTaxRate: roundDigits(acqRate + eduRate + farmRate, 3),
+        acqTax, eduTax, farmTax, totalTax, totalCost,
+        safetyMargin, safetyMarginPct, netEquityJeonse,
+        capGainTax, afterTaxProfit, roiPct,
+      };
+    }
+
+    function calcTab3Core(qualityPass, qualityNa, riskTriggered, riskNa) {
+      const effQ = 13 - qualityNa;
+      const normQ = effQ > 0 ? roundDigits((qualityPass / effQ) * 13, 1) : 0.0;
+      const effR = 17 - riskNa;
+      const riskClean = effR - riskTriggered;
+      const riskCleanPct = effR > 0 ? roundDigits((riskClean / effR) * 100, 1) : 0.0;
+      return { effQ, normQ, effR, riskTriggered, riskCleanPct };
+    }
+
+    // =========================================================
+    // UI + CHARTS + I18N (DOM-dependent tail starts here)
+    // =========================================================
+    let currentLang = localStorage.getItem('kwt_lang') || 'ko';
+    let t1Chart = null, t2Chart = null, t3Chart = null;
+    const THEME_KEY = 'kwt_theme';
+
+    const RISK_ITEMS = [
+      { id: 'r1', cat: 'fin', ko: '최근 3개년 중 2년 이상 영업적자', en: 'Operating loss in ≥2 of last 3 years' },
+      { id: 'r2', cat: 'fin', ko: '영업현금흐름(OCF) 연속 음수', en: 'Consecutive negative Operating Cash Flow' },
+      { id: 'r3', cat: 'fin', ko: '이자보상배율 1배 미만 (영업이익 < 이자비용)', en: 'Interest coverage ratio < 1.0x' },
+      { id: 'r4', cat: 'fin', ko: '부채비율 200% 초과 (업종 평균 크게 상회)', en: 'Debt-to-equity ratio > 200%' },
+      { id: 'r5', cat: 'fin', ko: '유동비율 100% 미만 (단기 상환 압박)', en: 'Current ratio < 100%' },
+      { id: 'r6', cat: 'fin', ko: '매출채권·재고자산 급증 (매출 성장률 대폭 상회)', en: 'Receivables/Inventory surge far above revenue' },
+      { id: 'r7', cat: 'fin', ko: '순차입금 급증 및 단기차입금 비중 과다', en: 'Surging net debt & heavy short-term borrowings' },
+      { id: 'r8', cat: 'fin', ko: '자본잠식 발생 또는 결손금 누적 확대', en: 'Capital impairment or widening accumulated deficit' },
+      { id: 'r9', cat: 'fin', ko: '영업이익 대비 당기순이익 지속 괴리(일회성 손실)', en: 'Persistent net-income drag vs operating profit' },
+      { id: 'r10', cat: 'gov', ko: '최근 3년 잦은 유상증자·CB/BW 발행 (주식희석)', en: 'Frequent paid-in capital / CB / BW dilution (3Y)' },
+      { id: 'r11', cat: 'gov', ko: '최대주주 지분율 급감 또는 빈번한 경영권 변동', en: 'Major shareholder stake drop or frequent control shifts' },
+      { id: 'r12', cat: 'gov', ko: '감사보고서 한정·부적정·의견거절 또는 계속기업 불확실', en: 'Qualified/adverse audit opinion or going-concern note' },
+      { id: 'r13', cat: 'gov', ko: '특수관계인 자금대여·지급보증 과다', en: 'Excessive related-party loans or guarantees' },
+      { id: 'r14', cat: 'gov', ko: '불성실공시법인 지정 또는 횡령·배임 공시 이력', en: 'Unfaithful disclosure or embezzlement/breach filings' },
+      { id: 'r15', cat: 'gov', ko: '무형자산·영업권 비중 과다 (손상차손 리스크)', en: 'Excessive goodwill/intangibles impairment exposure' },
+      { id: 'r16', cat: 'gov', ko: '단일 고객·단일 품목 매출 편중 심화 (50%↑)', en: 'Heavy single-customer/product concentration (>50%)' },
+      { id: 'r17', cat: 'gov', ko: '우발부채·소송가액이 자기자본 대비 중대 비중', en: 'Material contingent liabilities or litigation exposure' },
+    ];
+
+    const QUALITY_ITEMS = [
+      { id: 'q1', cat: 'prof', ko: '최근 3개년 매출액 연평균 성장률(CAGR) 플러스', en: 'Positive 3-year revenue CAGR' },
+      { id: 'q2', cat: 'prof', ko: '영업이익률(OPM) 10% 이상 또는 업종 상위권 유지', en: 'Operating margin ≥ 10% or top quartile in sector' },
+      { id: 'q3', cat: 'prof', ko: 'ROE(자기자본이익률) 10% 이상 지속 달성', en: 'Sustained ROE ≥ 10%' },
+      { id: 'q4', cat: 'prof', ko: '매출총이익률(GPM) 안정적 유지 또는 개선 추세', en: 'Stable or improving Gross Profit Margin' },
+      { id: 'q5', cat: 'prof', ko: '3개년 연속 영업이익 흑자 및 이익 변동성 낮음', en: '3-year consecutive operating profit with low volatility' },
+      { id: 'q6', cat: 'cash', ko: '영업현금흐름(OCF) > 영업이익 (이익의 현금화 우수)', en: 'Operating Cash Flow > Operating Profit' },
+      { id: 'q7', cat: 'cash', ko: '잉여현금흐름(FCF) 최근 3개년 누적 플러스', en: 'Positive 3-year cumulative Free Cash Flow' },
+      { id: 'q8', cat: 'cash', ko: '순현금(현금성자산 > 총차입금) 또는 부채비율 100%↓', en: 'Net cash position or debt ratio < 100%' },
+      { id: 'q9', cat: 'cash', ko: '이자보상배율 5배 이상 (금융비용 부담 극소)', en: 'Interest coverage ratio ≥ 5.0x' },
+      { id: 'q10', cat: 'cash', ko: '재고자산·매출채권 회전율 안정적 관리', en: 'Healthy inventory & receivables turnover' },
+      { id: 'q11', cat: 'sh', ko: '최근 3개년 연속 현금배당 지급 또는 배당 확대', en: '3-year consecutive cash dividends or dividend growth' },
+      { id: 'q12', cat: 'sh', ko: '자사주 매입·소각 등 주주환원 정책 공시 이행', en: 'Active share buyback / cancellation execution' },
+      { id: 'q13', cat: 'sh', ko: '최대주주 및 우호지분 안정적(25~60%) · 지배구조 투명', en: 'Stable major ownership (25–60%) & transparent governance' },
+    ];
+
+    // State maps: risk -> 'pass'|'risk'|'na', quality -> 'pass'|'fail'|'na'
+    const riskState = {};
+    const qualState = {};
+
+    const I18N = {
+      ko: {},
+      en: {
+        title: 'KR Wealth Toolkit · Korean Tax, Auction & Financial Scorecard',
+        subtitle: 'Free serverless utility built on 2026 Korean Tax Law, NHI 7.19% rules, Local Tax Act §11 & DART objective metrics',
+        updated: '2026 Law Basis: Income Tax · NHI 7.19% (+12.95% LTC) · NPS Cap KRW 6.59M/mo · Local Tax Act §11 · USD @ 1,350 KRW',
+        tab1_title: '1. Side-Income Tax & 20M NHI Cliff',
+        tab1_sub: 'Combined Income Tax · >20M NHI Surcharge · Employer Notice Risk',
+        tab2_title: '2. Auction Safety Margin & Acq. Tax',
+        tab2_sub: '600M–900M Sliding Tax · Total Cost · Jeonse Net Equity',
+        tab3_title: '3. Listed Co. 30-Item Health Scorecard',
+        tab3_sub: 'DART 17 Risk · 13 Quality · Sector NA Normalization',
+        t1_p1: '⚡ Cliff Case (90M Wage + 25M Side Net)',
+        t1_p2: '🌐 AdSense FX (70M Wage + 30M Rev / 30% Exp)',
+        t1_p3: '🏢 Staff Hiring Risk (90M Wage + Staff)',
+        t1_in_title: 'Input Parameters (Unit: 10,000 KRW)',
+        t1_salary: 'Annual Gross Salary',
+        t1_nontax: 'Annual Non-taxable Allowance',
+        t1_dep: 'Dependents (incl. self)',
+        t1_otherded: 'Other Income Deductions',
+        t1_manual_lbl: 'Enter Wage Tax Base Manually',
+        t1_manual_base: 'Manual Wage Tax Base',
+        t1_siderev: 'Side-Income Annual Gross Revenue',
+        t1_exprate: 'Expense Ratio (Deemed/Actual)',
+        t1_wh: 'Withholding Type',
+        t1_fin: 'Annual Interest & Dividend Income',
+        t1_bizreg: 'Business Registration Status',
+        t1_k1: 'May Tax Balance Due (Refund)',
+        t1_k2: 'Extra Annual NHI (Cliff)',
+        t1_k3: 'Net Side Income After Tax & NHI',
+        t1_k4: 'Employer Notice Risk',
+        t1_chart_title: '20M KRW NHI Cliff: Net Side Profit vs Total Tax & NHI',
+        t1_detail_title: 'Detailed Tax & NHI Breakdown',
+        t2_p1: '🏠 750M 1-House ≤85㎡ (Sliding Rate Check)',
+        t2_p2: '🏡 520M 1-House ≤85㎡ (1.1% Base)',
+        t2_p3: '🏭 1.2B Commercial/Factory (4.6%)',
+        t2_in_title: 'Property & Bid Inputs (Unit: 10,000 KRW)',
+        t2_mkt: 'Comparable Market Price (x)',
+        t2_jeonse: 'Expected Jeonse Deposit (y)',
+        t2_bid: 'Target Bid Price',
+        t2_type: 'Property Type (Acquisition Tax Bracket)',
+        t2_rights: 'Assumed Prior Rights',
+        t2_misc: 'Eviction, Repair & Legal Costs',
+        t2_cgt: 'Est. Capital Gains Tax Rate (incl. local)',
+        t2_k1: 'Total Acquisition Tax (Rate)',
+        t2_k2: 'Total Acquisition Cost',
+        t2_k3: 'Safety Margin vs Market',
+        t2_k4: 'Net Cash Needed w/ Jeonse',
+        t2_chart_title: 'Bid Sensitivity (-10% to +10%): Safety Margin & After-Tax Profit',
+        t2_detail_title: 'Acquisition Tax Breakdown & Returns',
+        t3_p1: '🏦 Financial Sector Preset (5 NA · Norm 9.8/13)',
+        t3_p2: '🏭 Manufacturing Standard Preset (0 NA)',
+        t3_p3: '↺ Reset All',
+        t3_copy_txt: '📋 Copy Text Report',
+        t3_copy_json: '{ } Copy JSON',
+        t3_k1: 'Normalized Quality Score (/13)',
+        t3_k2: 'Quality Met / Effective Items',
+        t3_k3: 'Risks Flagged / Effective Items',
+        t3_k4: 'Risk-Free Rate (%)',
+        t3_formula: 'Formula: round(Pass / (13 - NA) × 13, 1)',
+        t3_chart_title: '5-Axis DART Objective Health Radar (% Pass)',
+        t3_risk_title: '17 Risk Checks (Clear / Flag / NA)',
+        t3_qual_title: '13 Quality Checks (Met / Unmet / NA)',
+        t3_disclaimer: '⚖️ <strong>Non-Advisory Disclaimer</strong>: This scorecard is a free objective calculator for tallying public DART financial statement items. It does not constitute investment advice, solicitation, or legal counsel.',
+        faq_title: 'Frequently Asked Questions (2026 Rules)',
+        faq1_q: 'Q1. How is the extra NHI calculated above KRW 20M non-wage income?',
+        faq1_a: 'Under 2026 rules, excess non-wage income above KRW 20M is assessed at 7.19% NHI (100% individual) plus 12.95% Long-Term Care (≈0.931% of income). Interest/dividend income above KRW 10M is included in full.',
+        faq2_q: 'Q2. How does the 600M–900M KRW housing acquisition tax sliding formula work?',
+        faq2_a: 'Under Local Tax Act §11, the rate is (Price in 100M KRW × 2/3 - 3)% rounded to 2 decimal places. At KRW 750M (≤85㎡), it equals 2.00% + 0.20% local education tax = 2.20% (KRW 16.5M).',
+        faq3_q: 'Q3. Why use NA normalization on the 30-item scorecard?',
+        faq3_a: 'Financial institutions lack manufacturing metrics like inventory turnover. Marking them NA and computing round(Pass / (13 - NA) × 13, 1) preserves fair cross-sector scoring.',
+        footer: 'KR Wealth Toolkit · 100% Free Open Web Utility (No Advisory / No Tracking) · USD @ KRW 1,350/USD',
+      }
+    };
+
+    function fmtWon(won) {
+      const sign = won < 0 ? '-' : '';
+      const abs = Math.abs(Math.round(won));
+      if (currentLang === 'en') {
+        const usd = abs / FX;
+        const usdStr = usd >= 1e6 ? `USD ${(usd / 1e6).toFixed(2)}M`
+          : usd >= 1e3 ? `USD ${(usd / 1e3).toFixed(1)}K`
+          : `USD ${Math.round(usd).toLocaleString()}`;
+        const krwStr = abs >= 1e8 ? `KRW ${(abs / 1e8).toFixed(2)}B`
+          : abs >= 1e6 ? `KRW ${(abs / 1e6).toFixed(1)}M`
+          : `KRW ${abs.toLocaleString()}`;
+        return `${sign}${krwStr} (${sign}${usdStr})`;
+      }
+      return `${sign}${abs.toLocaleString('ko-KR')}원`;
+    }
+
+    function fmtManShort(won) {
+      const sign = won < 0 ? '-' : '';
+      const abs = Math.abs(Math.round(won));
+      if (currentLang === 'en') return fmtWon(won);
+      if (abs >= 1e8) {
+        const eok = Math.floor(abs / 1e8);
+        const man = Math.round((abs % 1e8) / 1e4);
+        return man > 0 ? `${sign}${eok}억 ${man.toLocaleString()}만원` : `${sign}${eok}억원`;
+      }
+      if (abs >= 1e4) return `${sign}${Math.round(abs / 1e4).toLocaleString()}만원`;
+      return `${sign}${abs.toLocaleString()}원`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function applyTheme(t) {
+      document.body.classList.toggle('light', t === 'light');
+      document.getElementById('themeBtn').textContent = t === 'light' ? '☀️' : '🌙';
+      updateChartColors();
+    }
+
+    function toggleTheme() {
+      const next = document.body.classList.contains('light') ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    function setLang(lng) {
+      localStorage.setItem('kwt_lang', lng);
+      currentLang = lng;
+      document.documentElement.lang = lng;
+      document.getElementById('langSel').value = lng;
+      if (lng === 'ko') { location.reload(); return; }
+      const dict = I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
+      });
+      renderTab1();
+      renderTab2();
+      renderTab3Items();
+      renderTab3();
+    }
+
+    function switchTab(tabId, updateHash = true) {
+      if (!['tab1', 'tab2', 'tab3'].includes(tabId)) tabId = 'tab1';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      if (updateHash) history.replaceState(null, '', '#' + tabId);
+      requestAnimationFrame(() => {
+        if (tabId === 'tab1') renderTab1();
+        if (tabId === 'tab2') renderTab2();
+        if (tabId === 'tab3') renderTab3();
+      });
+    }
+
+    function copyShareLink() {
+      const url = window.location.href;
+      navigator.clipboard?.writeText(url).then(() => {
+        showToast(currentLang === 'en' ? 'Tab link copied!' : '현재 탭 링크가 복사되었습니다');
+      }).catch(() => showToast(url));
+    }
+
+    function getChartPalette() {
+      const light = document.body.classList.contains('light');
+      return {
+        text: light ? '#334155' : '#cbd5e1',
+        grid: light ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.14)',
+      };
+    }
+
+    function updateChartColors() {
+      const active = document.querySelector('.tab-panel.active')?.id || 'tab1';
+      if (active === 'tab1') renderTab1();
+      if (active === 'tab2') renderTab2();
+      if (active === 'tab3') renderTab3();
+    }
+
+    // ---------------- TAB 1 UI ----------------
+    function toggleT1Manual() {
+      const on = document.getElementById('t1_manualMode').checked;
+      document.getElementById('t1_manualBox').style.display = on ? 'block' : 'none';
+    }
+
+    function applyT1Preset(kind) {
+      document.getElementById('t1_manualMode').checked = false;
+      toggleT1Manual();
+      if (kind === 'cliff') {
+        document.getElementById('t1_salary').value = 9000;
+        document.getElementById('t1_nontax').value = 240;
+        document.getElementById('t1_dep').value = 1;
+        document.getElementById('t1_otherded').value = 0;
+        document.getElementById('t1_sideRev').value = 2500;
+        document.getElementById('t1_expRate').value = 0;
+        document.getElementById('t1_whType').value = 'biz33';
+        document.getElementById('t1_fin').value = 0;
+        document.getElementById('t1_bizReg').value = 'none';
+      } else if (kind === 'adsense') {
+        document.getElementById('t1_salary').value = 7000;
+        document.getElementById('t1_nontax').value = 240;
+        document.getElementById('t1_dep').value = 1;
+        document.getElementById('t1_otherded').value = 0;
+        document.getElementById('t1_sideRev').value = 3000;
+        document.getElementById('t1_expRate').value = 30;
+        document.getElementById('t1_whType').value = 'foreign0';
+        document.getElementById('t1_fin').value = 500;
+        document.getElementById('t1_bizReg').value = 'sole_no_emp';
+      } else {
+        document.getElementById('t1_salary').value = 9000;
+        document.getElementById('t1_nontax').value = 240;
+        document.getElementById('t1_dep').value = 1;
+        document.getElementById('t1_otherded').value = 0;
+        document.getElementById('t1_sideRev').value = 3000;
+        document.getElementById('t1_expRate').value = 20;
+        document.getElementById('t1_whType').value = 'biz33';
+        document.getElementById('t1_fin').value = 0;
+        document.getElementById('t1_bizReg').value = 'sole_with_emp';
+      }
+      renderTab1();
+    }
+
+    function readTab1Inputs() {
+      const manual = document.getElementById('t1_manualMode').checked;
+      return {
+        salaryWon: (+document.getElementById('t1_salary').value || 0) * 10000,
+        nonTaxableWon: (+document.getElementById('t1_nontax').value || 0) * 10000,
+        dependents: Math.max(1, +document.getElementById('t1_dep').value || 1),
+        otherDeductionWon: (+document.getElementById('t1_otherded').value || 0) * 10000,
+        manualBaseWon: manual ? (+document.getElementById('t1_manualBase').value || 0) * 10000 : null,
+        sideRevenueWon: (+document.getElementById('t1_sideRev').value || 0) * 10000,
+        expenseRatePct: Math.min(95, Math.max(0, +document.getElementById('t1_expRate').value || 0)),
+        withholdingType: document.getElementById('t1_whType').value,
+        finIncomeWon: (+document.getElementById('t1_fin').value || 0) * 10000,
+        bizReg: document.getElementById('t1_bizReg').value,
+      };
+    }
+
+    function renderTab1() {
+      const inp = readTab1Inputs();
+      const r = calcTab1Core(inp);
+      const en = currentLang === 'en';
+
+      document.getElementById('t1_mayPayable').innerHTML =
+        `${fmtWon(r.mayPayable)}<span class="price-unit">${r.mayPayable >= 0 ? (en ? 'Payable in May' : '5월 추가 납부') : (en ? 'Expected Refund' : '5월 환급 예상')}</span>`;
+
+      const nhiEl = document.getElementById('t1_extraNhi');
+      nhiEl.textContent = fmtWon(r.annualExtraNhi);
+      nhiEl.className = 'kpi-val ' + (r.annualExtraNhi > 0 ? 'warn' : 'good');
+      document.getElementById('t1_extraNhiSub').textContent = r.nhiExcess > 0
+        ? (en ? `Excess ${fmtManShort(r.nhiExcess)} · Monthly ${fmtWon(r.mExtraNhi + r.mExtraLtc)}` : `2천만 초과분 ${fmtManShort(r.nhiExcess)} · 월 ${fmtWon(r.mExtraNhi + r.mExtraLtc)}`)
+        : (en ? 'Below 20M KRW cliff (0 extra)' : '2,000만 원 이하 (추가 부과 없음)');
+
+      document.getElementById('t1_netProfit').textContent = fmtWon(r.netFromSideNet);
+      document.getElementById('t1_effRateSub').textContent = en
+        ? `Effective burden ${r.effectiveRate}% of net side income`
+        : `소득금액 대비 실효 공제율 ${r.effectiveRate}%`;
+
+      const riskMap = {
+        VERY_LOW: { cls: 'very-low', ko: '매우 낮음 (통보 없음)', en: 'Very Low (No Notice)', msgKo: '사업자 미등록(3.3%·애드센스 등) 상태는 4대보험 회사 통보가 발생하지 않습니다. 보수외소득 2,000만 원 초과 건보료도 개인 주소지로 별도 고지됩니다.', msgEn: 'Unregistered freelance/AdSense income triggers no employer 4-insurance notice. Any >20M NHI bill is mailed privately.' },
+        LOW: { cls: 'low', ko: '낮음 (개인 고지)', en: 'Low (Private Bill)', msgKo: '직원 없는 1인 개인사업자는 직장가입자 자격이 유지되며 지역가입자 이중가입이 발생하지 않습니다. 건보 소득월액보험료도 개인 주소지로 별도 고지됩니다.', msgEn: 'Solo proprietor without staff keeps employee NHI status; extra NHI is billed privately. Check internal moonlighting policy.' },
+        MEDIUM: { cls: 'medium', ko: '주의 (이중가입)', en: 'Medium (Dual Insured)', msgKo: '직원 고용/이중 직장가입 상태입니다. 본업 월 보수가 국민연금 상한(월 659만 원) 미만이나 합산 소득이 상한을 넘으면 양 사업장에 안분 통지가 발송됩니다.', msgEn: 'Dual workplace enrollment. If combined monthly income exceeds the KRW 6.59M NPS cap, both workplaces receive pro-rata notices.' },
+        HIGH: { cls: 'high', ko: '매우 높음 (안분 통지)', en: 'High (Pro-Rata Notice)', msgKo: '본업 월 보수액이 2026.7 기준 국민연금 기준소득월액 상한(월 659만 원 · 연 7,908만 원) 이상이며 직원고용/이중직장 상태입니다. 국민연금공단에서 양 사업장에 상한 안분 조정 통지서를 발송합니다.', msgEn: 'Primary wage exceeds the 2026.7 NPS cap (KRW 6.59M/mo) with dual workplace enrollment. NPS pro-rata adjustment notices will be sent to your employer.' },
+      };
+      const rm = riskMap[r.riskLevel];
+      document.getElementById('t1_riskBadge').innerHTML = `<span class="badge ${rm.cls}">${en ? rm.en : rm.ko}</span>`;
+      document.getElementById('t1_npsCapSub').textContent = r.overNpsCap
+        ? (en ? 'Above NPS cap (6.59M/mo)' : '국민연금 상한(월 659만) 이상')
+        : (en ? 'Below NPS cap (6.59M/mo)' : '국민연금 상한(월 659만) 미만');
+
+      const rc = document.getElementById('t1_riskCallout');
+      rc.className = 'callout ' + (r.riskLevel === 'HIGH' ? 'danger' : r.riskLevel === 'MEDIUM' ? 'warn' : 'success');
+      rc.innerHTML = `<strong>${en ? 'Employer Notice Diagnosis' : '회사 통보 리스크 진단'}</strong>: ${en ? rm.msgEn : rm.msgKo}`;
+
+      const rows = [
+        [en ? 'Primary Total Salary (excl. non-taxable)' : '본업 총급여 (비과세 제외)', fmtWon(r.totalSalary)],
+        [en ? '4-Insurance Employee Deduction (est.)' : '본업 4대보험 소득공제 (2026 추정)', fmtWon(r.annualInsDed)],
+        [en ? 'Primary Wage Tax Base' : '본업 과세표준', fmtWon(r.earnedTaxBase)],
+        [en ? 'Side Income Net (after expense ratio)' : '부업 소득금액 (경비율 차감 후)', fmtWon(r.sideNet)],
+        [en ? 'Combined Tax Base' : '합산 과세표준 (본업+부업+금융초과)', fmtWon(r.combinedBase)],
+        [en ? 'Marginal Income Tax + Local Tax (10%)' : '부업 합산 추가 산출세액 (소득세+지방세 10%)', `${fmtWon(r.sideTotalTax)} (${fmtWon(r.sideIncomeTax)} + ${fmtWon(r.sideLocalTax)})`],
+        [en ? 'Prepaid Withholding Tax' : '기납부 원천징수세액', `-${fmtWon(r.prepaid)}`],
+        [en ? 'May Final Tax Due (Refund)' : '5월 종합소득세 추가 납부(환급)', fmtWon(r.mayPayable)],
+        [en ? 'Extra NHI (7.19% + 12.95% LTC on >20M)' : '보수외 2천만 초과 건보료 (7.19%+장기요양 12.95%)', fmtWon(r.annualExtraNhi)],
+        [en ? 'Net Side Cashflow (from Gross Rev)' : '총수입 기준 세후·건보료 차감 실수령', fmtWon(r.netFromSideRev)],
+      ];
+      document.getElementById('t1_breakdown').innerHTML = rows.map(([l, v]) =>
+        `<div class="row"><span class="label">${l}</span><span class="value">${v}</span></div>`
+      ).join('');
+
+      // Chart: Side Net 0 ~ 5,000만원 (step 500만원)
+      const steps = [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
+      const netSeries = [], taxSeries = [], nhiSeries = [];
+      for (const m of steps) {
+        const sim = calcTab1Core({ ...inp, sideRevenueWon: m * 10000, expenseRatePct: 0 });
+        netSeries.push(Math.round(sim.netFromSideNet / 10000));
+        taxSeries.push(Math.round(sim.sideTotalTax / 10000));
+        nhiSeries.push(Math.round(sim.annualExtraNhi / 10000));
+      }
+      const pal = getChartPalette();
+      const ctx = document.getElementById('t1Chart');
+      if (t1Chart) t1Chart.destroy();
+      t1Chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: steps.map(s => s === 2000 ? (en ? '20M⚡Cliff' : '2,000만⚡절벽') : (en ? `${s / 100}M` : `${s.toLocaleString()}만`)),
+          datasets: [
+            { label: en ? 'Net After Tax & NHI (10k KRW)' : '세후·건보 차감 순수익(만원)', data: netSeries, backgroundColor: 'rgba(34,197,94,0.75)', borderRadius: 4 },
+            { label: en ? 'Income + Local Tax (10k KRW)' : '종합소득세+지방세(만원)', data: taxSeries, backgroundColor: 'rgba(99,102,241,0.75)', borderRadius: 4 },
+            { label: en ? 'Extra NHI Cliff (10k KRW)' : '건보 소득월액보험료(만원)', data: nhiSeries, backgroundColor: 'rgba(239,68,68,0.85)', borderRadius: 4 },
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { color: pal.text, font: { size: 11 } }, grid: { color: pal.grid } },
+            y: { stacked: true, ticks: { color: pal.text, font: { size: 11 } }, grid: { color: pal.grid } },
+          },
+          plugins: { legend: { labels: { color: pal.text, font: { size: 11.5 } } } }
+        }
+      });
+    }
+
+    // ---------------- TAB 2 UI ----------------
+    function setCgt(val) {
+      document.getElementById('t2_cgtRate').value = val;
+      renderTab2();
+    }
+
+    function applyT2Preset(kind) {
+      if (kind === 'case75') {
+        document.getElementById('t2_market').value = 85000;
+        document.getElementById('t2_jeonse').value = 60000;
+        document.getElementById('t2_bid').value = 75000;
+        document.getElementById('t2_propType').value = 'house_1_u85';
+        document.getElementById('t2_rights').value = 0;
+        document.getElementById('t2_misc').value = 1500;
+        document.getElementById('t2_cgtRate').value = 26.4;
+      } else if (kind === 'case52') {
+        document.getElementById('t2_market').value = 62000;
+        document.getElementById('t2_jeonse').value = 46000;
+        document.getElementById('t2_bid').value = 52000;
+        document.getElementById('t2_propType').value = 'house_1_u85';
+        document.getElementById('t2_rights').value = 0;
+        document.getElementById('t2_misc').value = 1200;
+        document.getElementById('t2_cgtRate').value = 0;
+      } else {
+        document.getElementById('t2_market').value = 145000;
+        document.getElementById('t2_jeonse').value = 50000;
+        document.getElementById('t2_bid').value = 120000;
+        document.getElementById('t2_propType').value = 'non_house_46';
+        document.getElementById('t2_rights').value = 0;
+        document.getElementById('t2_misc').value = 2500;
+        document.getElementById('t2_cgtRate').value = 26.4;
+      }
+      renderTab2();
+    }
+
+    function readTab2Inputs() {
+      return {
+        marketPriceWon: (+document.getElementById('t2_market').value || 0) * 10000,
+        jeonsePriceWon: (+document.getElementById('t2_jeonse').value || 0) * 10000,
+        bidPriceWon: (+document.getElementById('t2_bid').value || 0) * 10000,
+        propType: document.getElementById('t2_propType').value,
+        assumedRightsWon: (+document.getElementById('t2_rights').value || 0) * 10000,
+        miscCostsWon: (+document.getElementById('t2_misc').value || 0) * 10000,
+        capGainRatePct: Math.max(0, +document.getElementById('t2_cgtRate').value || 0),
+      };
+    }
+
+    function renderTab2() {
+      const inp = readTab2Inputs();
+      const r = calcTab2Core(inp);
+      const en = currentLang === 'en';
+
+      document.getElementById('t2_totalTax').innerHTML =
+        `${fmtWon(r.totalTax)}<span class="price-unit">${en ? `Effective Rate ${r.totalTaxRate}%` : `합산 세율 ${r.totalTaxRate}%`}</span>`;
+
+      document.getElementById('t2_totalCost').textContent = fmtManShort(r.totalCost);
+      const costRatio = inp.marketPriceWon > 0 ? roundDigits((r.totalCost / inp.marketPriceWon) * 100, 1) : 0;
+      document.getElementById('t2_costRatioSub').textContent = en ? `${costRatio}% of Market Price` : `시세 대비 총원가율 ${costRatio}%`;
+
+      const mEl = document.getElementById('t2_margin');
+      mEl.textContent = fmtManShort(r.safetyMargin);
+      mEl.className = 'kpi-val ' + (r.safetyMargin >= 0 ? 'good' : 'bad');
+      document.getElementById('t2_marginPctSub').textContent = en
+        ? `Safety Margin Rate: ${r.safetyMarginPct}%`
+        : `시세 대비 안전마진율 ${r.safetyMarginPct}%`;
+
+      const eqEl = document.getElementById('t2_netEquity');
+      eqEl.textContent = fmtManShort(r.netEquityJeonse);
+      eqEl.className = 'kpi-val ' + (r.netEquityJeonse <= 0 ? 'good' : '');
+      document.getElementById('t2_afterTaxSub').textContent = en
+        ? `After-tax Exit Profit: ${fmtManShort(r.afterTaxProfit)} (ROI ${r.roiPct}%)`
+        : `매각 세후 순수익 ${fmtManShort(r.afterTaxProfit)} (ROI ${r.roiPct}%)`;
+
+      const rows = [
+        [en ? `Acquisition Tax (${r.acqRate}%)` : `취득세 (${r.acqRate}%)`, fmtWon(r.acqTax)],
+        [en ? `Local Education Tax (${r.eduRate}%)` : `지방교육세 (${r.eduRate}%)`, fmtWon(r.eduTax)],
+        [en ? `Rural Special Tax (${r.farmRate}%)` : `농어촌특별세 (${r.farmRate}%)`, fmtWon(r.farmTax)],
+        [en ? `Total Acquisition Taxes (${r.totalTaxRate}%)` : `취득세 등 합계 (${r.totalTaxRate}%)`, fmtWon(r.totalTax)],
+        [en ? 'Bid + Tax + Rights + Eviction/Repair' : '총 취득원가 (입찰가+세금+인수금+명도·수리비)', fmtWon(r.totalCost)],
+        [en ? 'Absolute Safety Margin (Market - Cost)' : '시세(x) 대비 절대 안전마진', `${fmtWon(r.safetyMargin)} (${r.safetyMarginPct}%)`],
+        [en ? 'Net Capital Required w/ Jeonse (Cost - y)' : '전세(y) 세팅 시 실투입 자기자본', fmtWon(r.netEquityJeonse)],
+        [en ? `Est. Capital Gains Tax (${inp.capGainRatePct}%)` : `매각 시 예상 양도세 (${inp.capGainRatePct}%)`, fmtWon(r.capGainTax)],
+        [en ? 'Net After-Tax Exit Profit (ROI)' : '매각 시 세후 순수익 (총원가 대비 ROI)', `${fmtWon(r.afterTaxProfit)} (${r.roiPct}%)`],
+      ];
+      document.getElementById('t2_breakdown').innerHTML = rows.map(([l, v]) =>
+        `<div class="row"><span class="label">${l}</span><span class="value">${v}</span></div>`
+      ).join('');
+
+      // Sensitivity Chart (-10% to +10% in 5% steps)
+      const pctSteps = [-10, -5, 0, 5, 10];
+      const labels = [], marginSeries = [], afterTaxSeries = [], equitySeries = [];
+      for (const p of pctSteps) {
+        const b = Math.round(inp.bidPriceWon * (1 + p / 100));
+        const sim = calcTab2Core({ ...inp, bidPriceWon: b });
+        labels.push(`${p > 0 ? '+' : ''}${p}% (${Math.round(b / 10000).toLocaleString()}${en ? '0k' : '만'})`);
+        marginSeries.push(Math.round(sim.safetyMargin / 10000));
+        afterTaxSeries.push(Math.round(sim.afterTaxProfit / 10000));
+        equitySeries.push(Math.round(sim.netEquityJeonse / 10000));
+      }
+      const pal = getChartPalette();
+      const ctx = document.getElementById('t2Chart');
+      if (t2Chart) t2Chart.destroy();
+      t2Chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: en ? 'Safety Margin (10k KRW)' : '절대 안전마진(만원)', data: marginSeries, backgroundColor: 'rgba(99,102,241,0.78)', borderRadius: 5 },
+            { label: en ? 'After-Tax Profit (10k KRW)' : '매각 세후 순수익(만원)', data: afterTaxSeries, backgroundColor: 'rgba(34,197,94,0.78)', borderRadius: 5 },
+            { label: en ? 'Jeonse Net Equity (10k KRW)' : '전세 세팅 실투자금(만원)', data: equitySeries, type: 'line', borderColor: '#a855f7', backgroundColor: '#a855f7', tension: 0.25, borderWidth: 2.5 },
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: pal.text, font: { size: 11 } }, grid: { color: pal.grid } },
+            y: { ticks: { color: pal.text, font: { size: 11 } }, grid: { color: pal.grid } },
+          },
+          plugins: { legend: { labels: { color: pal.text, font: { size: 11.5 } } } }
+        }
+      });
+    }
+
+    // ---------------- TAB 3 UI ----------------
+    function renderTab3Items() {
+      const en = currentLang === 'en';
+      document.getElementById('t3_riskList').innerHTML = RISK_ITEMS.map((item, idx) => {
+        const st = riskState[item.id] || 'pass';
+        return `<div class="check-item">
+          <div><span class="ci-name">${idx + 1}. ${en ? item.en : item.ko}</span></div>
+          <div class="seg-group">
+            <button class="seg-btn ${st === 'pass' ? 'active-pass' : ''}" onclick="setRisk('${item.id}','pass')">${en ? 'Clear' : '정상'}</button>
+            <button class="seg-btn ${st === 'risk' ? 'active-fail' : ''}" onclick="setRisk('${item.id}','risk')">${en ? 'Risk' : '위험'}</button>
+            <button class="seg-btn ${st === 'na' ? 'active-na' : ''}" onclick="setRisk('${item.id}','na')">NA</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('t3_qualList').innerHTML = QUALITY_ITEMS.map((item, idx) => {
+        const st = qualState[item.id] || 'fail';
+        return `<div class="check-item">
+          <div><span class="ci-name">${idx + 1}. ${en ? item.en : item.ko}</span></div>
+          <div class="seg-group">
+            <button class="seg-btn ${st === 'pass' ? 'active-pass' : ''}" onclick="setQual('${item.id}','pass')">${en ? 'Met' : '충족'}</button>
+            <button class="seg-btn ${st === 'fail' ? 'active-fail' : ''}" onclick="setQual('${item.id}','fail')">${en ? 'Unmet' : '미충족'}</button>
+            <button class="seg-btn ${st === 'na' ? 'active-na' : ''}" onclick="setQual('${item.id}','na')">NA</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function setRisk(id, val) { riskState[id] = val; renderTab3Items(); renderTab3(); }
+    function setQual(id, val) { qualState[id] = val; renderTab3Items(); renderTab3(); }
+
+    function applyT3Preset(kind) {
+      RISK_ITEMS.forEach(i => { riskState[i.id] = 'pass'; });
+      QUALITY_ITEMS.forEach(i => { qualState[i.id] = 'fail'; });
+
+      if (kind === 'finance') {
+        // 금융업 NA 보정 예시: 우량 NA 5개 (q4 GPM, q6 OCF/OP, q8 부채비율, q9 이자보상, q10 재고회전)
+        // 유효 8개 중 6개 충족 (q1,q2,q3,q5,q11,q12) → round(6 / 8 * 13, 1) = 9.8
+        ['q4', 'q6', 'q8', 'q9', 'q10'].forEach(id => qualState[id] = 'na');
+        ['q1', 'q2', 'q3', 'q5', 'q11', 'q12'].forEach(id => qualState[id] = 'pass');
+        // 위험 NA 3개 (r3 이자보상, r4 부채비율, r6 재고자산), 위험 1개 감지 (r16)
+        ['r3', 'r4', 'r6'].forEach(id => riskState[id] = 'na');
+        riskState['r16'] = 'risk';
+      } else if (kind === 'mfg') {
+        // 제조업 표준 예시: NA 0, 우량 10/13, 위험 2/17
+        ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q11'].forEach(id => qualState[id] = 'pass');
+        ['r6', 'r16'].forEach(id => riskState[id] = 'risk');
+      }
+      renderTab3Items();
+      renderTab3();
+    }
+
+    function getTab3Metrics() {
+      let qPass = 0, qNa = 0, rTrig = 0, rNa = 0;
+      QUALITY_ITEMS.forEach(i => {
+        if (qualState[i.id] === 'pass') qPass++;
+        else if (qualState[i.id] === 'na') qNa++;
+      });
+      RISK_ITEMS.forEach(i => {
+        if (riskState[i.id] === 'risk') rTrig++;
+        else if (riskState[i.id] === 'na') rNa++;
+      });
+      return { qPass, qNa, rTrig, rNa, ...calcTab3Core(qPass, qNa, rTrig, rNa) };
+    }
+
+    function axisPct(items, stateObj, passVal) {
+      let eff = 0, ok = 0;
+      items.forEach(i => {
+        if (stateObj[i.id] !== 'na') {
+          eff++;
+          if (stateObj[i.id] === passVal) ok++;
+        }
+      });
+      return eff > 0 ? roundDigits((ok / eff) * 100, 1) : 100;
+    }
+
+    function renderTab3() {
+      const m = getTab3Metrics();
+      const en = currentLang === 'en';
+
+      document.getElementById('t3_normScore').innerHTML =
+        `${m.normQ.toFixed(1)} <span style="font-size:14px;">/ 13.0</span><span class="price-unit">${en ? `Effective ${m.effQ} items (NA ${m.qNa})` : `유효 ${m.effQ}항목 기준 (NA ${m.qNa}개 차감)`}</span>`;
+
+      document.getElementById('t3_qCount').textContent = `${m.qPass} / ${m.effQ}`;
+      document.getElementById('t3_qNaSub').textContent = en ? `NA Excluded: ${m.qNa}` : `업종특성 NA 제외: ${m.qNa}개`;
+
+      const rEl = document.getElementById('t3_rCount');
+      rEl.textContent = `${m.rTrig} / ${m.effR}`;
+      rEl.className = 'kpi-val ' + (m.rTrig === 0 ? 'good' : m.rTrig <= 2 ? 'warn' : 'bad');
+      document.getElementById('t3_rNaSub').textContent = en ? `NA Excluded: ${m.rNa}` : `업종특성 NA 제외: ${m.rNa}개`;
+
+      const rcEl = document.getElementById('t3_rClean');
+      rcEl.textContent = `${m.riskCleanPct}%`;
+      rcEl.className = 'kpi-val ' + (m.riskCleanPct >= 85 ? 'good' : m.riskCleanPct >= 70 ? 'warn' : 'bad');
+
+      const axes = [
+        axisPct(QUALITY_ITEMS.filter(i => i.cat === 'prof'), qualState, 'pass'),
+        axisPct(QUALITY_ITEMS.filter(i => i.cat === 'cash'), qualState, 'pass'),
+        axisPct(QUALITY_ITEMS.filter(i => i.cat === 'sh'), qualState, 'pass'),
+        axisPct(RISK_ITEMS.filter(i => i.cat === 'fin'), riskState, 'pass'),
+        axisPct(RISK_ITEMS.filter(i => i.cat === 'gov'), riskState, 'pass'),
+      ];
+      const pal = getChartPalette();
+      const ctx = document.getElementById('t3Chart');
+      if (t3Chart) t3Chart.destroy();
+      t3Chart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: en
+            ? ['Profit & Growth', 'Cash & Stability', 'Shareholder Return', 'Financial Risk Defense', 'Governance Defense']
+            : ['수익성·성장', '현금·안정성', '주주환원', '재무위험 방어', '지배·공시 방어'],
+          datasets: [{
+            label: en ? 'Objective Pass Rate (%)' : '객관 충족률 (%)',
+            data: axes,
+            backgroundColor: 'rgba(99,102,241,0.25)',
+            borderColor: '#6366f1',
+            pointBackgroundColor: '#a855f7',
+            borderWidth: 2,
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0, max: 100,
+              ticks: { stepSize: 20, color: pal.text, backdropColor: 'transparent', font: { size: 10 } },
+              pointLabels: { color: pal.text, font: { size: 12, weight: '600' } },
+              grid: { color: pal.grid },
+              angleLines: { color: pal.grid },
+            }
+          },
+          plugins: { legend: { labels: { color: pal.text } } }
+        }
+      });
+    }
+
+    function copyT3Report(fmt) {
+      const m = getTab3Metrics();
+      const payload = {
+        tool: 'KR Wealth Toolkit - 30-Item DART Objective Scorecard (Non-Advisory)',
+        normalized_quality_score: m.normQ,
+        quality_met: m.qPass,
+        quality_effective: m.effQ,
+        quality_na: m.qNa,
+        risk_flagged: m.rTrig,
+        risk_effective: m.effR,
+        risk_na: m.rNa,
+        risk_clear_rate_pct: m.riskCleanPct,
+        flagged_risks: RISK_ITEMS.filter(i => riskState[i.id] === 'risk').map(i => i.ko),
+        met_qualities: QUALITY_ITEMS.filter(i => qualState[i.id] === 'pass').map(i => i.ko),
+      };
+      const text = fmt === 'json'
+        ? JSON.stringify(payload, null, 2)
+        : `[DART 30항목 재무 건전성 객관 집계 리포트]\n- 우량 정규화 점수: ${m.normQ} / 13.0 (충족 ${m.qPass} / 유효 ${m.effQ}, NA ${m.qNa})\n- 위험 감지: ${m.rTrig} / 유효 ${m.effR} (NA ${m.rNa}, 정상률 ${m.riskCleanPct}%)\n- 감지된 위험 항목: ${payload.flagged_risks.length ? payload.flagged_risks.join(', ') : '없음'}\n※ 비자문 객관 지표 집계 결과입니다.`;
+      navigator.clipboard?.writeText(text).then(() => {
+        showToast(currentLang === 'en' ? `Copied (${fmt.toUpperCase()})!` : `${fmt.toUpperCase()} 리포트가 복사되었습니다`);
+      });
+    }
+
+    // ---------------- INIT ----------------
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    applyT3Preset('finance');
+    if (currentLang !== 'ko') {
+      document.getElementById('langSel').value = currentLang;
+      setLang(currentLang);
+    } else {
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    }
+    const initHash = (location.hash || '#tab1').replace('#', '');
+    if (['tab1', 'tab2', 'tab3'].includes(initHash)) switchTab(initHash, false);
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '#tab1').replace('#', '');
+      if (['tab1', 'tab2', 'tab3'].includes(h)) switchTab(h, false);
+    });
+  </script>
+</body>
+</html>
